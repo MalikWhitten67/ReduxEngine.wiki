@@ -21,6 +21,7 @@ This is an example project folder for working with redux
 |       └── startmenu.js
 |   └── views
 |     └── start.html
+|      └── button.html
 ├── /
 └── index.html
 ```
@@ -32,13 +33,13 @@ Redux uses scenes to manage game state - scenes also handle our input and help k
 ```js
 //startmenu.js
 
-import { Scene } from '../src/Redux.js'
-import { Engine } from '../src/init.js'
+import { Scene, UI } from '../src/Redux.js'
 
-class StartMenu extends Scene{
+export class StartMenu extends Scene{
    constructor(engine){
      super(engine)
-     
+     this.button = new UI(x, y, width, height, content = HTMLELEMENT || ` String`, "Identifier")
+     this.button.require('../views/button.html')
    }
 
   startLogic() {
@@ -50,7 +51,10 @@ class StartMenu extends Scene{
    }
 
    uiLogic() {
-       // this is where we apply ui to our scene or set ui specific logic
+       // since we imported a button we can specify the elements id from the file
+       this.button.on('btn', 'click', (e)=>{
+        // You can call anything from here - or change scenes
+      })
    }
 
    inputHandler() {
@@ -58,7 +62,24 @@ class StartMenu extends Scene{
    }
 }
 
-Engine.addScene(Startmenu)
+```
+
+### Now we can add our scene to the engine to call `engine.startScene('name')` in which switches the scene
+
+
+```js
+//init.js
+
+import { StartMenu } from './scenes/startmenu.js'
+import { ReduxEngine, Camera, Rfx,   Entity, UI } from './Redux.js'
+
+const engine = new ReduxEngine('your container id', width, height, 60 //fps count )
+
+let Start = new StartMenu(engine)
+
+engine.addScene('start', start)
+
+engine.startScene('start')
 ```
  
  
