@@ -1,4 +1,4 @@
-**1. Including Redux  **
+### 1. Including Redux  
 
 Ensure the script is placed in the body below the container so that redux can bind to it.
 
@@ -9,9 +9,9 @@ Ensure the script is placed in the body below the container so that redux can bi
 </body>
 ```
 
-**2. WorkSpace Structure**
+### 2. WorkSpace Structure 
 
-This is an example project folder for working with redux
+- This is an example project folder for working with redux
 
 ```
 ├── /src
@@ -26,7 +26,7 @@ This is an example project folder for working with redux
 └── index.html
 ```
 
-**3. Creating our first scene**
+### 3. Creating our first scene 
 
 Redux uses scenes to manage game state - scenes also handle our input and help keep code clean!
 
